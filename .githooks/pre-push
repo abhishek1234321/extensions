@@ -1,0 +1,5 @@
+#!/bin/sh
+# Checks what is really pushed, which need not be the branch that is open.
+while read -r _ commit _ _; do
+  case "$commit" in *[!0]*) node check.mjs history "$commit" || exit 1 ;; esac
+done
