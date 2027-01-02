@@ -3,161 +3,110 @@ title: "Amazon Reviews to CSV Exporter: privacy policy"
 permalink: /privacy/amazon-reviews/
 ---
 
-# Privacy Policy — Amazon Reviews to CSV Exporter
+# Privacy Policy: Amazon Reviews to CSV Exporter
 
-**Last Updated:** February 2, 2026
+_This policy is for version 1.2.0 and later. Versions 1.1.0 and earlier do not report errors in the extension's own code, do not ask which features are paused, and never ask "Did this work for you?". Version 1.0.0 in Chrome sends no usage data, and its feedback pages are Google Forms._
 
-## Introduction
+**Last Updated:** January 1, 2027
 
-Amazon Reviews to CSV Exporter ("the Extension") is a Chrome/Chromium browser extension that allows you to export Amazon product reviews to CSV format for offline analysis. This Privacy Policy explains how we handle your data when you use the Extension.
+## Overview
 
-**We are committed to protecting your privacy.** The Extension processes all data locally in your browser and does not transmit any information to external servers.
+Amazon Reviews to CSV Exporter is a browser extension that exports Amazon product reviews to CSV.
 
-## Data Collection
+Reviews are read, and CSV files made, on your computer. The extension never sends reviews or products to us or anyone else. It does share anonymous usage data, which you can turn off.
 
-### What We Collect
+## Data We Access
 
-The Extension does **not** collect, store, or transmit any personal information or data to external servers. The Extension only accesses:
+The extension only accesses data needed to perform review export on supported Amazon domains (`amazon.com`, `amazon.in`, `amazon.co.uk`, `amazon.ca`):
 
-- **Amazon product review pages** - When you visit Amazon product review pages (on amazon.com, amazon.in, amazon.co.uk, or amazon.ca), the Extension can detect and parse review content from the page you are viewing.
-- **Page content** - The Extension reads the HTML content of Amazon review pages only when you explicitly initiate an export action through the Extension's popup interface.
+- Amazon review page content (review text, rating, title, date, reviewer display name, helpful votes, media URLs)
+- Page URL/ASIN needed to build export context
+- Extension state stored locally (selected filters, scraping progress, temporary collected reviews)
 
-### What We Do NOT Collect
+## Anonymous Usage Data
 
-- Personal information (name, email, address, etc.)
-- Amazon account credentials or login information
-- Browsing history outside of Amazon review pages
-- Product purchase history
-- Any data that identifies you personally
-- Analytics or usage statistics
-- Tracking cookies or identifiers
+Anonymous usage data is **on by default**. The popup says so the first time you open it, and nothing is recorded before that. Turn it off in that notice, or at any time with "Share anonymous usage" at the bottom of the popup or side panel. In Firefox it also follows the usage data setting in Firefox itself.
 
-## Data Processing
+While it is on, the extension sends the following, and what the next section describes:
 
-All data processing occurs **entirely within your browser** on your local device:
+- that the popup or side panel was opened, and the kind of page: product, reviews, other Amazon page, unsupported Amazon site, or elsewhere
+- that an export started: the Amazon store (US, India, UK or Canada), the mode and speed, and whether "Maximize reviews" or any filter was used
+- how an export ended: completed, empty, stopped or failed, with the number of reviews and the time as ranges, such as "11-100"
+- the kind of problem: CAPTCHA, sign-in, unreadable page, download failed or other
+- an error in the extension's own code: the kind of error, such as TypeError, sometimes one of a fixed list of the browser's own phrases, such as "is not a function", and the names of the extension's own functions and files with the line where it happened. Never the full message. The same error is sent at most once a day, and at most five errors a day.
+- that you turned sharing on
+- with each of these: the extension version, browser, operating system, time, and a random ID made for this installation
 
-1. **Review Detection** - When you open the Extension popup on an Amazon review page, it detects the current page type (product page or reviews page).
+It never sends products, reviews, reviewer names, keywords, page addresses, files, the full text of an error or anything about your Amazon account.
 
-2. **Review Parsing** - When you click "Export Reviews," the Extension parses review data directly from the HTML of the Amazon pages you navigate to. This parsing happens locally in your browser's content script.
+The data goes to PostHog, a product analytics service, which stores it in the United States for us. It is used only to see which features are used and what fails. PostHog's servers see your IP address when an event arrives, as with any request, but the project is set not to store it, and your location is not looked up from it. No profile of you is made. PostHog deletes events after one year. Turning sharing off deletes the random ID and everything not yet sent, and stops all sending.
 
-3. **CSV Generation** - The Extension generates CSV files locally using the parsed review data. No data leaves your browser during this process.
+## Paused Features and a Short Question
 
-4. **File Download** - The generated CSV file is downloaded directly to your device's default download location. You have full control over where the file is saved.
+If a website changes and a feature of the extension breaks, we can pause that feature until it is fixed. For this, while sharing is on, the extension asks PostHog at most every six hours which features are paused. The request names the extension, its version, your browser, and whether it is a test copy. It carries no install ID and is the same for everyone. PostHog's servers see your IP address, as with any request. With sharing off the extension never asks, and nothing is paused for you.
 
-**No data is sent to external servers, third-party services, or cloud storage.** All processing is performed client-side in your browser.
+After an export, the popup or side panel may ask "Did this work for you?", at most once in 90 days, and only while sharing is on. PostHog is told that the question was shown or closed. "Yes" or "No" is sent when you press it. If you say what went wrong, your text is sent only when you press "Send". These carry the same details as the events above. You need no account. Please leave private information out of the text.
 
-## Data Storage
+## Feedback Pages
 
-The Extension may use Chrome's local storage API (`chrome.storage.local`) to store:
+"Send feedback" and "Tell us what happened", and the page that opens after you uninstall, are surveys hosted by PostHog. The link names the extension, its version and your browser. PostHog counts that the page was opened and, like any website, sees your IP address and browser details. Answers, and an email address if you add one, are sent only when you submit them. No product, review or Amazon address is in the link.
 
-- **User preferences** - Such as default filter settings or export options (if implemented in future versions)
-- **Temporary state** - Progress information during the export process (cleared when export completes)
+## Data We Do Not Collect
 
-All stored data remains on your device and is never transmitted externally. You can clear this data at any time by:
+We do not collect or transmit:
 
-- Uninstalling the Extension (which removes all associated data)
-- Using Chrome's extension storage management tools
-- Clearing your browser's extension storage
+- Amazon login credentials
+- Payment details
+- Personal contacts
+- Browsing data outside supported Amazon domains
+- Advertising identifiers
 
-## Third-Party Services
+## How Data Is Used
 
-The Extension does **not** use any third-party services, analytics tools, tracking libraries, or external APIs. There are no connections to:
-- Advertising networks
-- Cloud storage services
-- Backend servers or APIs
-- Social media platforms
+Data is used only to:
 
-The Extension only communicates with Amazon's website to read publicly available review content, similar to how you would view it in your browser.
+- Parse reviews from Amazon pages you choose
+- Paginate/filter through Amazon review pages during export
+- Generate a CSV file
+- Save progress locally so the popup can resume status
 
-## Permissions Explanation
+If auto-download is available, the CSV is saved directly to your device using the browser downloads API.
 
-The Extension requires the following permissions to function:
+## Data Sharing and Selling
 
-### `activeTab` Permission
+- No data is sold
+- Only the anonymous usage data and the answers above go to a third party, PostHog, which processes them for us
+- No data is used for advertising
+- No data is used for creditworthiness or lending decisions
 
-**Why it's needed:** This permission allows the Extension to access the currently active browser tab when you click the Extension icon. It is used to:
+## Storage and Retention
 
-- Detect if you are on an Amazon product or review page
-- Read the page URL to determine the product ID
-- Access the page's HTML content to parse reviews
+The extension may store temporary export state in browser extension storage (`storage.session` / `storage.local`).
 
-**What it means:** The Extension can only access tabs when you explicitly interact with it (by clicking the Extension icon). It cannot access tabs in the background or without your interaction.
+You control retention:
 
-### `storage` Permission
+- Delete downloaded CSV files from your device
+- Clear extension data in browser settings
+- Uninstall the extension to remove extension storage
+- Turn off "Share anonymous usage" to delete the random ID
 
-**Why it's needed:** This permission allows the Extension to store user preferences and temporary state locally in your browser. It is used to:
+## Permissions and Why They Are Needed
 
-- Remember your filter preferences (if implemented)
-- Track export progress during multi-page scraping
-- Store temporary data needed for the export process
-
-**What it means:** All data is stored locally on your device using Chrome's storage API. No data is synced to external servers or cloud services.
-
-### Host Permissions for Amazon Domains
-
-**Why it's needed:** The Extension requires permission to access Amazon domains to:
-
-- Inject a content script that can parse review HTML
-- Navigate between review pages when scraping multiple pages
-- Read review content from the page DOM
-
-**Domains accessed:**
-
-- `*.amazon.com` (Amazon US)
-- `*.amazon.in` (Amazon India)
-- `*.amazon.co.uk` (Amazon UK)
-- `*.amazon.ca` (Amazon Canada)
-
-**What it means:** The Extension can only access Amazon review pages. It cannot access other websites or your browsing activity on non-Amazon sites.
-
-## User Rights
-
-You have the following rights regarding your data:
-
-1. **Right to Access** - Since all data is stored locally, you can access it through Chrome's extension storage management tools.
-
-2. **Right to Deletion** - You can delete all Extension data by uninstalling the Extension or clearing Chrome's extension storage.
-
-3. **Right to Control** - You control when the Extension accesses page content. The Extension only processes reviews when you explicitly click "Export Reviews."
-
-4. **Right to Transparency** - This Privacy Policy provides full transparency about what the Extension does with your data.
-
-5. **Right to Opt-Out** - You can stop using the Extension at any time by disabling or uninstalling it.
-
-## Children's Privacy
-
-The Extension is not intended for use by children under the age of 13. We do not knowingly collect any information from children. If you are a parent or guardian and believe your child has provided information to us, please contact us so we can delete it.
+- `activeTab`: Detect and access the current page after user interaction
+- `tabs`: Navigate and coordinate scraping tabs during export
+- `storage`: Save local state and progress, and your choice about usage data
+- `power` (Chrome and Edge): Keep the computer awake during an export
+- `downloads`: Download the generated CSV automatically
+- Amazon host permissions: run content scripts only on supported Amazon domains for review parsing
 
 ## Security
 
-While the Extension processes all data locally and does not transmit information externally, we recommend:
+The extension does not upload exported data. Usage data is sent over HTTPS.
 
-- Keeping your browser and the Extension updated to the latest version
-- Using secure browsing practices
-- Reviewing the Extension's source code (available on GitHub) if you have privacy concerns
+## Changes to This Policy
 
-## Changes to Privacy Policy
+When this policy changes, the "Last Updated" date will be revised.
 
-We may update this Privacy Policy from time to time. When we make changes:
+## Contact
 
-- We will update the "Last Updated" date at the top of this policy
-- Significant changes will be communicated through the Extension's update notes
-- Continued use of the Extension after changes constitutes acceptance of the updated policy
-
-We encourage you to review this Privacy Policy periodically to stay informed about how we protect your privacy.
-
-## Compliance
-
-This Privacy Policy is designed to comply with:
-
-- General Data Protection Regulation (GDPR)
-- California Consumer Privacy Act (CCPA)
-- Other applicable privacy laws and regulations
-
-Since the Extension does not collect or transmit personal data, many regulatory requirements do not apply. However, we are committed to transparency and protecting user privacy regardless of legal requirements.
-
----
-
-**Summary:** Amazon Reviews to CSV Exporter processes all data locally in your browser. No data is sent to external servers. No personal information is collected. You have full control over your data.
-
----
+Send questions or requests through "Send feedback" in the popup. Add your email address there if you want a reply.

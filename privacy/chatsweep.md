@@ -3,9 +3,11 @@ title: "ChatSweep for ChatGPT: privacy policy"
 permalink: /privacy/chatsweep/
 ---
 
-# Privacy Policy — ChatSweep for ChatGPT
+# Privacy Policy: ChatSweep for ChatGPT
 
-**Last updated:** December 25, 2026
+_This policy is for version 1.4.0 and later. Versions 1.3.0 and earlier do not report errors in the extension's own code, do not ask which features are paused, and never ask "Did this work for you?". Their feedback and uninstall pages are Google Forms, which get nothing from the extension. Only 1.4.1 and later can report the problem "list repeats itself"._
+
+**Last updated:** January 2, 2027
 
 ## Summary
 
@@ -55,7 +57,7 @@ of two ways:
 ## Your ChatGPT session token
 
 To call ChatGPT's API as you, ChatSweep reads your ChatGPT access token from
-`chatgpt.com/api/auth/session` — the same session your browser already uses.
+`chatgpt.com/api/auth/session`, the same session your browser already uses.
 
 The token is held **in memory only**. It is re-read from that endpoint at most once a minute
 while you are using ChatSweep (and again if ChatGPT refuses it), it is sent only to `chatgpt.com`, and it is gone as soon as you
@@ -75,7 +77,8 @@ Apart from anonymous usage sharing, described below, ChatSweep contacts only Cha
 | `GET /api/auth/session` | When a list loads and before an action, at most once a minute | Read the session token your browser already holds |
 | `GET /backend-api/conversations` | While the panel loads your chats or archived chats, and before deleting chats | List chats, 100 at a time; keep chats you used just now |
 | `GET /backend-api/gizmos/snorlax/sidebar` | When the panel opens, "Move to project" in Cleanup Mode, or when the page lacks project identifiers | List your project names and identifiers |
-| `GET /backend-api/gizmos/{id}/conversations` | Opening a project in the panel, or archiving, moving or exporting the chats of whole projects | List the chats in those projects |
+| `GET /backend-api/gizmos/{id}/conversations` | Opening a project in the panel, archiving, moving or exporting the chats of whole projects, or pressing "Look for the rest" | List the chats in those projects |
+| `POST /backend-api/projects/conversation-memberships` | A search in the panel, or "Look for the rest", finds chats that were not in the list yet | Find out which project those chats are in. It changes nothing |
 | `GET /backend-api/global/search` | You type two or more letters in the search box on Chats, a list of 500 or more chats has loaded, or you press "Look for the rest" | Find the chats that mention what you typed, check that the list is complete, and find missing chats |
 | `GET /backend-api/conversation/{id}` | Export | Read one chat you picked, to save it on your computer |
 | `PATCH /backend-api/conversation/{id}` | Delete, archive, unarchive, move to project, remove from project, and Undo | Apply the action you chose, to one chat |
@@ -94,7 +97,7 @@ notice or choose "Share anonymous usage" in the panel's menu. The menu says whet
 In Firefox, it follows the technical and interaction data box in Firefox's own install window.
 If that box was unticked, or you switch the setting off in Firefox later, nothing is shared.
 
-While it is on, this is everything that can be sent:
+While it is on, this and the next section are everything that can be sent:
 
 | Event | What it says |
 |---|---|
@@ -103,14 +106,17 @@ While it is on, this is everything that can be sent:
 | Feature used | One of: search, select all, select a range, select the others, change scope, filter, sort, pause, retry, undo, look for the rest |
 | Confirmation answered | The action, and whether you confirmed or cancelled |
 | Run finished | The action, where it ran, whether it completed, stopped or failed, and ranges for how many items were selected, how many were done and how long it took |
-| Problem | One of a fixed list, such as "no chats found", "request refused", "list failed", "list incomplete" or "rate limited", with the HTTP status number |
+| Problem | One of a fixed list, such as "no chats found", "request refused", "list failed", "list incomplete", "list repeats itself" or "rate limited", with the HTTP status number |
+| Error | The kind of error, such as TypeError, sometimes one of a fixed list of the browser's own phrases, such as "is not a function", and the names of the extension's own functions and files with the line where it happened. Never the full message |
+
+The same error is sent at most once a day, and at most five errors a day.
 
 Each event also carries the time, a random install ID, and the names of the extension, its
 version, your browser and your operating system. Amounts are ranges such as 6-20, never exact
 counts.
 
 **Never sent:** chat titles, project names, messages, searches, chat or project identifiers,
-page addresses, your ChatGPT account or session, or the text of an error. Nobody is told if you
+page addresses, your ChatGPT account or session, or the full text of an error. Nobody is told if you
 turn sharing off.
 
 The install ID is a random value made on your device. It is not linked to your name, account or device
@@ -124,6 +130,12 @@ when an event arrives. The project is set not to store it, and ChatSweep asks Po
 out your location from it. The data is used only to improve ChatSweep. It is not sold, shared or
 used for advertising. PostHog deletes events after one year.
 
+## Paused features and a short question
+
+If ChatGPT changes and a feature of ChatSweep breaks, we can pause that feature until it is fixed. For this, while sharing is on, the extension asks PostHog at most every six hours which features are paused. The request names the extension, its version, your browser, and whether it is a test copy. It carries no install ID and is the same for everyone. PostHog's servers see your IP address, as with any request. With sharing off the extension never asks, and nothing is paused for you.
+
+After a cleanup, the panel may ask "Did this work for you?", at most once in 90 days, and only while sharing is on. PostHog is told that the question was shown or closed. "Yes" or "No" is sent when you press it. If you say what went wrong, your text is sent only when you press "Send". These carry the same details as the events above. You need no account. Please leave private information out of the text, such as chat titles.
+
 ## What ChatSweep stores on your device
 
 Kept in `chrome.storage.local`:
@@ -132,26 +144,29 @@ Kept in `chrome.storage.local`:
 - how many cleanups finished without a failure, counted only until ChatSweep asks for a store rating
 - whether it has asked, so that it asks only once
 - whether usage sharing is on
-- only while sharing is on: the install ID, and up to 100 events waiting to be sent
+- while chats are being deleted: which chats those are, when each was last used, and your ChatGPT
+  account's ID, so that a delete cut off by closing the tab can go on. No titles. It is removed when
+  the delete ends, when you press "Forget it", or the next time you open the panel after a week
+- only while sharing is on: the install ID, up to 100 events waiting to be sent, which errors were sent today, and which features are paused
+- when "Did this work for you?" was last shown
 
-That is everything. No chat content, no titles, no identifiers, no browsing history, no copy
-of your session.
+That is everything. No chat content, no titles, no browsing history, no copy of your session.
 
-## Google Forms links
+## Feedback pages
 
-ChatSweep contains no advertising. It connects you to two Google Forms:
+ChatSweep contains no advertising. It connects you to two survey pages hosted by PostHog:
 
-- **Feedback form** — opened in a new tab only when you choose "Send feedback" in the panel's
+- **Feedback page**: opened in a new tab only when you choose "Send feedback" in the panel's
   menu.
-- **Uninstall survey** — registered with Chrome as ChatSweep's uninstall URL. If you uninstall
+- **Uninstall page**: registered with Chrome as ChatSweep's uninstall URL. If you uninstall
   ChatSweep, Chrome opens this page for you. This is the one page ChatSweep can cause to load
   without you clicking a link, and it happens only at uninstall.
 
-Both are ordinary web pages in a normal tab. ChatSweep passes nothing to either one — no
-identifier, no usage data, nothing about your chats. Whatever a form receives is what you
-typed into it yourself, and you can close either tab without submitting anything. As with
-visiting any web page, Google sees the request; those pages are covered by Google's privacy
-policy rather than this one.
+Both are ordinary web pages in a normal tab. The link names the extension, its version and your
+browser, and nothing else: no install ID, no usage data, nothing about your chats. PostHog counts
+that the page was opened and, like any website, sees your IP address and browser details. It gets
+your answers, and your email address if you add one, only when you send them. You can close either
+tab without sending anything. This works the same when usage sharing is off.
 
 ## Permissions
 
@@ -160,6 +175,7 @@ policy rather than this one.
 | `activeTab` | Reach the ChatGPT tab you are looking at, and only when you click the ChatSweep icon |
 | `scripting` | Add ChatSweep (the panel, checkboxes and toolbar) to the ChatGPT page when you click the icon, and read the item identifiers already present there |
 | `storage` | Save the items listed under "What ChatSweep stores on your device" |
+| `power` | Chrome and Edge only: keep your computer awake while a cleanup or an export runs |
 
 ChatSweep requests **no host permissions**, so it holds no standing access to any website. It
 does nothing on ChatGPT until you click its icon there.
